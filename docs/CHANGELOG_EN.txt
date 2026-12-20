@@ -1,0 +1,53 @@
+SmartUnpacker Changelog
+======================
+by 风掠雪  ·  Updated: 2026-12-20
+Chinese version: 更新日志.txt
+
+v1.3.0 (2026-12-18)
+-------------------
+Added:
+- Added a local config file, SmartUnpacker.config.json, next to the program. It automatically saves the maximum recursion depth, deletion switches, derive-passwords switch, deep-detection switch, processing-scope list, and the "Remember passwords" choice.
+- Added the "Remember Passwords (Local Only)" checkbox, off by default. Passwords are written to the local config only when checked; unchecking it clears stored passwords.
+- Config files and logs stay on the local machine. Delete the config before sharing; the share package does not include any personal passwords.
+
+Privacy changes:
+- The share version no longer pre-fills any default passwords; the password box is empty by default.
+- Documentation examples now use generic names instead of specific resource folder names.
+
+v1.2.0 (2026-12-18)
+-------------------
+Added:
+- Added "Overall" and "Current archive" progress bars to the extraction UI. Current-archive progress is read from 7-Zip in real time; scanning, recognition, and password verification show a busy animation; completed work shows 100% and "Completed".
+- Deep detection expanded from images to images, videos, audio, PDFs, and other common files, plus ZIP data appended to any file. Embedded archives are extracted while original files are always kept.
+- Supports RAR, ZIP, 7Z, TAR, and more; when magic bytes do not match, common archive suffixes such as .rar/.zip/.7z are still passed to 7-Zip for verification.
+- When an archive cannot be extracted (unknown password, corruption, missing volumes, etc.), only that archive's branch is skipped; other archives and folders continue. The end-of-run failure/incomplete list (path, depth, reason, category counts) and the "Failure List" button were added.
+
+Improvements:
+- Fixed the UI's unclear completion feedback: there are now percentage progress, overall task progress, and an explicit completed status.
+
+v1.1.0 (2026-12-18)
+-------------------
+Fixes:
+- Fixed "Select Folders" allowing only one directory at a time. It now uses the native Windows folder picker and supports Ctrl/Shift multi-selection.
+
+Added:
+- Added an in-app "Version Info" button showing the current version, changelog, and usage notes.
+- The release folder now includes 版本说明.txt and 更新日志.txt.
+
+Notes:
+- This update does not change file recognition, password attempts, recursive extraction, deletion switches, or safety rules.
+
+v1.0.0 (2026-12-17, beta)
+-------------------------
+Initial release:
+- Processing scope supports multiple files/folders; only added paths are processed, with no scanning elsewhere.
+- Real archive formats are detected by magic bytes; supports disguised suffixes and volumes; each volume set is extracted once from its first volume.
+- Supports volume naming such as .partN.rar, .rar + .rNN, .zip + .zNN, .001/.zip.001, and so on.
+- Each layer tries passwords independently; candidates can also be derived from folder names containing "password"/"extraction code".
+- Maximum recursion depth is configurable; extraction can be stopped at any time.
+- Each layer extracts to a same-named folder and is kept separately without upward merging; same-name conflicts are renamed.
+- Deleting original archives and deleting intermediate archives are separate switches, both off by default.
+- On failure or stop, original archives and unfinished temporary folders are kept and not deleted automatically.
+- Optional deep detection for archives appended to real images; original images are never deleted.
+- UI log records scanning, recognition, password attempts, extraction, deletion, and errors; a statistics area is provided.
+- Distributed as a standalone exe; this version uses a locally installed 7-Zip.

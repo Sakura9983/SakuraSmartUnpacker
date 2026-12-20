@@ -1,0 +1,35 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+*.spec
+_build/
+_vendor/
+__pytemp/
+
+# Local / private files
+SmartUnpacker.config.json
+SmartUnpacker.config.json.tmp
+_private/
+_devtests/
+测试文件夹/
+
+# Release and binary artifacts
+*.zip
+*.exe
+_internal/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store

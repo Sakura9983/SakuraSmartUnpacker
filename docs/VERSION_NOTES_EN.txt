@@ -1,0 +1,55 @@
+SmartUnpacker - Smart Recursive Archive Extractor
+Version: v1.3.0
+Release date: 2026-12-18
+by 风掠雪  ·  Updated: 2026-12-20
+
+Chinese version: 版本说明.txt
+
+I. Requirements
+- Windows 10/11 64-bit.
+- 7-Zip must be installed (the app finds 7z.exe automatically; you can also set the SMART_UNPACKER_7Z environment variable).
+- This version uses 7-Zip as its extraction engine; no WinRAR fallback engine is included.
+
+II. Main Features
+- Processing scope supports multiple files/folders, and the folder picker supports multi-selection.
+- Real formats are detected by magic bytes, not by extension; supports ZIP, RAR, 7Z, TAR, GZ, BZ2, XZ, etc.
+- When magic bytes are not recognized but the suffix is .rar/.zip/.7z/.tar/.gz/.bz2/.xz, 7-Zip is still asked to verify it.
+- Supports volume sets such as .partN.rar, .rar + .rNN, .zip + .zNN, .001 / .zip.001; each set is extracted once from its first volume.
+- Each layer tries passwords independently; "Derive passwords from folder names" provides additional candidates.
+- Optional "Remember Passwords (Local Only)": when checked, the current passwords are saved to the config next to the program and filled in on the next start; when unchecked, passwords are not saved.
+- The local config file `SmartUnpacker.config.json` also stores recursion depth, deletion switches, password-derivation switch, deep-detection switch, and the processing-scope list. Delete it before sharing.
+- Maximum recursion depth is configurable (1–50, default 8); extraction can be stopped at any time.
+- The UI shows "Overall" (completed top-level jobs / total) and "Current archive" real-time percentage; scanning and password verification show a busy animation; the status becomes "Completed" when done.
+- Each layer extracts to a same-named folder in the archive's location and is kept separately, with no upward merging; same-name files are renamed automatically.
+- Deleting original archives and deleting intermediate archives are two independent switches, both off by default.
+- On failure, unknown password, depth limit, or user stop, original archives and unfinished temporary folders are kept and logged.
+- A single archive failure skips only that branch; other archives in the same folder and jobs in other folders continue. At the end, a failure/incomplete list (path, depth, reason, category counts) is produced; the UI has a "Failure List" button.
+- Deep detection can find archives appended to images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted.
+- The UI log records scanning, recognition, password attempts, extraction, deletion, and errors; a statistics area is provided.
+
+III. Safety Rules
+- Normal files never enter the deletion list.
+- Only archives that were successfully extracted and verified can be deleted, and the relevant switch must be on.
+- For hybrid files (normal image/video/document + appended archive), the original file is never deleted.
+- Volume sets are handled as a whole: deletion removes the whole set; keeping leaves the whole set.
+- Same-name conflicts are renamed automatically; existing files are not overwritten.
+
+IV. Known Limitations
+- This version uses only 7-Zip and includes no WinRAR fallback engine; it cannot extract on a machine with only WinRAR and no 7-Zip.
+- Running against the same folder again rediscovers the original archives and intermediate archives that were kept; remove the previous result folders before re-testing.
+- Passwords and options are saved in the local config next to the program; delete SmartUnpacker.config.json before sharing. Saved passwords are stored in plain text.
+- Deep detection calls 7-Zip for each candidate media/document file; it can be slow with many files and can be disabled in the UI.
+
+For detailed changes, see CHANGELOG_EN.txt or the in-app "Version Info" button.
+
+V. Files in the Share Package
+- SmartUnpacker.exe
+- _internal/
+- 宣传页.html (in-package guide, Chinese/English switch)
+- 使用说明.txt / USAGE_EN.txt
+- 版本说明.txt / VERSION_NOTES_EN.txt
+- 更新日志.txt / CHANGELOG_EN.txt
+- LICENSE
+- THIRD_PARTY_NOTICES.md
+
+License: PolyForm Noncommercial License 1.0.0 (noncommercial use only).

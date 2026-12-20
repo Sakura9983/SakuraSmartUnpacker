@@ -1,0 +1,73 @@
+# SakuraSmartUnpacker
+
+[简体中文](README.md) | English
+
+**SmartUnpacker v1.3.0 — Smart Recursive Archive Extractor**
+
+by 风掠雪  ·  Updated: 2026-12-20
+
+SmartUnpacker is a local recursive archive extractor for Windows, built for multi-layer nests, volume sets, disguised suffixes, and password-protected archives. It runs entirely locally, with no network access and no file uploads.
+
+This repository only publishes the compiled Windows release; the source code is not public.
+
+![SmartUnpacker main window](docs/screenshot.png)
+
+## Features
+
+- Processes only the files/folders you add, with no scanning elsewhere; the folder picker supports multi-selection.
+- Detects real formats by magic bytes, supporting RAR / ZIP / 7Z / TAR / GZ / BZ2 / XZ and more; when magic bytes do not match, common archive suffixes are still tried.
+- Detects renamed archives and archives appended to images, videos, audio, PDFs, and any other file; original files are never deleted.
+- Volume grouping: `.partN.rar`, `.rar + .rNN`, `.zip + .zNN`, `.001` / `.zip.001`, etc.; each set is processed once from its first volume.
+- Password candidates are tried per layer, with inheritance from the previous layer and optional derivation from folder names; passwords are not saved by default and are written only after checking the option.
+- Recursion depth 1–50, stoppable at any time; each layer extracts to a same-named folder, kept separately without merging or flattening.
+- Two independent delete switches: original archives and intermediate archives; both off by default; only verified archives can be deleted.
+- A single archive failure skips only that branch; other tasks continue, and a failure/incomplete list is produced.
+- Overall task progress plus current-archive progress; busy animation during scanning and password verification.
+- Local config stores depth, switches, processing scope, etc.; passwords are optional.
+
+## Download
+
+Download the latest version from **Releases**:
+
+https://github.com/Sakura9983/SakuraSmartUnpacker/releases/latest
+
+The repository itself only contains release notes, documentation, and the license; the compiled program is published as a ZIP attachment in Releases.
+
+Requirements:
+
+- Windows 10/11 64-bit
+- [7-Zip](https://www.7-zip.org/) installed
+- No Python required
+- No administrator rights, no network access
+
+## Usage
+
+1. Extract the downloaded ZIP and keep the whole `SmartUnpacker` folder.
+2. Double-click `SmartUnpacker.exe`.
+3. Add files/folders, enter password candidates, set recursion depth and switches.
+4. Start extraction; after finishing, use "Failure List" to inspect incomplete items.
+
+For details, see [docs/USAGE_EN.txt](docs/USAGE_EN.txt) / [docs/使用说明.txt](docs/使用说明.txt), [docs/VERSION_NOTES_EN.txt](docs/VERSION_NOTES_EN.txt) / [docs/版本说明.txt](docs/版本说明.txt), and [docs/CHANGELOG_EN.txt](docs/CHANGELOG_EN.txt) / [docs/更新日志.txt](docs/更新日志.txt).
+
+## Local Configuration and Privacy
+
+- The config is saved next to the program as `SmartUnpacker.config.json`.
+- Maximum recursion depth, delete switches, password-derivation/deep-detection switches, processing scope, etc. are saved automatically.
+- "Remember passwords (local only)" is off by default; only when checked are passwords written to the config; unchecking it clears the saved passwords.
+- Passwords are stored as plain text in JSON; do not share or commit the config file.
+- Delete `SmartUnpacker.config.json` from your local folder before packaging or releasing.
+
+## Third-Party Components
+
+The Windows release archive includes runtime components such as Python, Tcl/Tk, and PyInstaller; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). 7-Zip is not bundled and must be installed by the user.
+
+## License
+
+This project is licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**.
+
+- Permits personal, educational, research, and other noncommercial use.
+- **Commercial use is prohibited**, including sales, paid distribution, and integration into commercial products/services.
+- This is not an OSI open-source license.
+- The full terms are in [LICENSE](LICENSE).
+
+Required Notice: Copyright (c) 2026 风掠雪
