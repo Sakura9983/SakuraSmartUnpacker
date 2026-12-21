@@ -1,7 +1,19 @@
 SmartUnpacker Changelog
 ======================
-by 风掠雪  ·  Updated: 2026-12-20
+by 风掠雪  ·  Updated: 2026-12-21
 Chinese version: 更新日志.txt
+
+v1.3.1 (2026-12-21)
+-------------------
+Added:
+- "Protected Types" is now configurable. By default, .dll, .bytes, .dat, and Office/OpenDocument/WPS documents (.docx/.xlsx/.pptx and related formats) are not recursively unpacked. Add or remove types in the UI; the list is saved to the local config automatically.
+- Protected files are still released and kept as normal files. They are no longer recursively opened as archives, PE containers, or document containers. If you confirm that one is a disguised archive, change its extension and process it again.
+- Added the "Special File List": records path, size, header type, layer, source archive, and action for every protected file. It is saved automatically as CSV under the program's `清单` folder on completion or stop, and the new "特殊文件清单" button shows and exports it.
+- Added the protected_extensions field to the local config; existing configs without it automatically use the default list.
+
+Fixes:
+- Fixed deep detection opening PE/DLL files such as System.IO.Compression.dll as PE archives and extracting sections like .text/.reloc.
+- Prevented .bytes/.dat gzip data from being recursively unpacked and deleted while "delete intermediate archives" is enabled.
 
 v1.3.0 (2026-12-18)
 -------------------

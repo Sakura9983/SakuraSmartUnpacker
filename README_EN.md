@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | English
 
-**SmartUnpacker v1.3.0 — Smart Recursive Archive Extractor**
+**SmartUnpacker v1.3.1 — Smart Recursive Archive Extractor**
 
-by 风掠雪  ·  Updated: 2026-12-20
+by 风掠雪  ·  Updated: 2026-12-21
 
 SmartUnpacker is a local recursive archive extractor for Windows, built for multi-layer nests, volume sets, disguised suffixes, and password-protected archives. It runs entirely locally, with no network access and no file uploads.
 
@@ -17,13 +17,15 @@ This repository only publishes the compiled Windows release; the source code is 
 - Processes only the files/folders you add, with no scanning elsewhere; the folder picker supports multi-selection.
 - Detects real formats by magic bytes, supporting RAR / ZIP / 7Z / TAR / GZ / BZ2 / XZ and more; when magic bytes do not match, common archive suffixes are still tried.
 - Detects renamed archives and archives appended to images, videos, audio, PDFs, and any other file; original files are never deleted.
+- Configurable protected types: `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS documents are not recursively unpacked by default; they are still released and kept as normal files.
+- Special-file list: records path, size, header type, layer, source archive, and action for protected files; saved automatically as CSV under the program's `清单` folder on completion or stop, and available from the UI.
 - Volume grouping: `.partN.rar`, `.rar + .rNN`, `.zip + .zNN`, `.001` / `.zip.001`, etc.; each set is processed once from its first volume.
 - Password candidates are tried per layer, with inheritance from the previous layer and optional derivation from folder names; passwords are not saved by default and are written only after checking the option.
 - Recursion depth 1–50, stoppable at any time; each layer extracts to a same-named folder, kept separately without merging or flattening.
 - Two independent delete switches: original archives and intermediate archives; both off by default; only verified archives can be deleted.
 - A single archive failure skips only that branch; other tasks continue, and a failure/incomplete list is produced.
 - Overall task progress plus current-archive progress; busy animation during scanning and password verification.
-- Local config stores depth, switches, processing scope, etc.; passwords are optional.
+- Local config stores depth, switches, protected types, processing scope, etc.; passwords are optional.
 
 ## Download
 
@@ -44,18 +46,19 @@ Requirements:
 
 1. Extract the downloaded ZIP and keep the whole `SmartUnpacker` folder.
 2. Double-click `SmartUnpacker.exe`.
-3. Add files/folders, enter password candidates, set recursion depth and switches.
-4. Start extraction; after finishing, use "Failure List" to inspect incomplete items.
+3. Add files/folders, enter password candidates, set recursion depth, switches, and protected types.
+4. Start extraction; after finishing, use "Failure List" for incomplete items and "Special File List" for protected-file details.
 
 For details, see [docs/USAGE_EN.txt](docs/USAGE_EN.txt) / [docs/使用说明.txt](docs/使用说明.txt), [docs/VERSION_NOTES_EN.txt](docs/VERSION_NOTES_EN.txt) / [docs/版本说明.txt](docs/版本说明.txt), and [docs/CHANGELOG_EN.txt](docs/CHANGELOG_EN.txt) / [docs/更新日志.txt](docs/更新日志.txt).
 
 ## Local Configuration and Privacy
 
 - The config is saved next to the program as `SmartUnpacker.config.json`.
-- Maximum recursion depth, delete switches, password-derivation/deep-detection switches, processing scope, etc. are saved automatically.
+- Maximum recursion depth, delete switches, password-derivation/deep-detection switches, protected types, processing scope, etc. are saved automatically.
 - "Remember passwords (local only)" is off by default; only when checked are passwords written to the config; unchecking it clears the saved passwords.
 - Passwords are stored as plain text in JSON; do not share or commit the config file.
 - Delete `SmartUnpacker.config.json` from your local folder before packaging or releasing.
+- The generated `清单` folder contains full local paths; delete or exclude it before packaging/releasing.
 
 ## Third-Party Components
 
