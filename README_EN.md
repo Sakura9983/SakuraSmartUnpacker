@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-**SmartUnpacker v1.3.1 — Smart Recursive Archive Extractor**
+**SmartUnpacker v1.3.2 — Smart Recursive Archive Extractor**
 
 by 风掠雪  ·  Updated: 2026-12-21
 
@@ -24,7 +24,7 @@ This repository only publishes the compiled Windows release; the source code is 
 - Recursion depth 1–50, stoppable at any time; each layer extracts to a same-named folder, kept separately without merging or flattening.
 - Two independent delete switches: original archives and intermediate archives; both off by default; only verified archives can be deleted.
 - A single archive failure skips only that branch; other tasks continue, and a failure/incomplete list is produced.
-- Overall task progress plus current-archive progress; busy animation during scanning and password verification.
+- Overall progress plus current-stage progress; reading archives, password verification, next-layer scanning, and deep detection show clear stage labels and percentages where measurable; deep detection is off by default.
 - Local config stores depth, switches, protected types, processing scope, etc.; passwords are optional.
 
 ## Download

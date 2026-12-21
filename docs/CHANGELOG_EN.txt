@@ -3,6 +3,15 @@ SmartUnpacker Changelog
 by 风掠雪  ·  Updated: 2026-12-21
 Chinese version: 更新日志.txt
 
+v1.3.2 (2026-12-21)
+-------------------
+Improvements:
+- The current-progress label now shows specific stages: Reading archive, Verifying password, Current archive, Scanning next layer, and Deep detection, instead of a generic "Processing…".
+- Password verification shows a percentage based on the number of password candidates.
+- Scanning the next layer after extraction shows progress by directory and file scan; deep detection then shows progress by candidate files.
+- The Overall bar still tracks completed top-level jobs; stage percentages apply to the current stage only.
+- "Deep-detect appended archives" is now off by default; enable it manually when needed.
+
 v1.3.1 (2026-12-21)
 -------------------
 Added:

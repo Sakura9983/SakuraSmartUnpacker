@@ -1,5 +1,5 @@
 SmartUnpacker - Smart Recursive Archive Extractor
-Version: v1.3.1
+Version: v1.3.2
 Release date: 2026-12-21
 by 风掠雪  ·  Updated: 2026-12-21
 
@@ -19,12 +19,12 @@ II. Main Features
 - Optional "Remember Passwords (Local Only)": when checked, the current passwords are saved to the config next to the program and filled in on the next start; when unchecked, passwords are not saved.
 - The local config file `SmartUnpacker.config.json` also stores recursion depth, deletion switches, password-derivation switch, deep-detection switch, the protected-extension list, and the processing-scope list. Delete it before sharing.
 - Maximum recursion depth is configurable (1–50, default 8); extraction can be stopped at any time.
-- The UI shows "Overall" (completed top-level jobs / total) and "Current archive" real-time percentage; scanning and password verification show a busy animation; the status becomes "Completed" when done.
+- The UI shows "Overall" (completed top-level jobs / total) and current-stage progress; the stage label shows "Reading archive", "Verifying password", "Current archive", "Scanning next layer", or "Deep detection", with percentages for password candidates, extracted files, scanned files, and candidate files where available.
 - Each layer extracts to a same-named folder in the archive's location and is kept separately, with no upward merging; same-name files are renamed automatically.
 - Deleting original archives and deleting intermediate archives are two independent switches, both off by default.
 - On failure, unknown password, depth limit, or user stop, original archives and unfinished temporary folders are kept and logged.
 - A single archive failure skips only that branch; other archives in the same folder and jobs in other folders continue. At the end, a failure/incomplete list (path, depth, reason, category counts) is produced; the UI has a "Failure List" button.
-- Deep detection can find archives appended to images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted.
+- Deep detection is off by default. When enabled, it can find archives appended to images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted.
 - "Protected Types" is configurable; the default list contains `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS document types, and is saved to the local config automatically.
 - Protected files are still released and kept as normal files, but are not opened recursively as archives, PE containers, or document containers. Change the extension if you confirm that a protected file is a disguised archive.
 - Every run records protected files (path, size, header type, layer, source archive, action); on completion or stop the list is saved as CSV under the `清单` folder next to the program, and can be viewed/exported with the "Special File List" button.
@@ -42,7 +42,7 @@ IV. Known Limitations
 - This version uses only 7-Zip and includes no WinRAR fallback engine; it cannot extract on a machine with only WinRAR and no 7-Zip.
 - Running against the same folder again rediscovers the original archives and intermediate archives that were kept; remove the previous result folders before re-testing.
 - Passwords and options are saved in the local config next to the program; delete SmartUnpacker.config.json before sharing. Saved passwords are stored in plain text.
-- Deep detection calls 7-Zip for each candidate media/document file; it can be slow with many files and can be disabled in the UI.
+- Deep detection calls 7-Zip for each candidate media/document file; it can be slow with many files and can be enabled in the UI.
 - Protected types are matched by extension; adding a standard archive suffix such as `.zip` or `.rar` makes the tool skip those archives entirely.
 - CSV files under `清单` contain full local paths; delete that folder before sharing.
 
