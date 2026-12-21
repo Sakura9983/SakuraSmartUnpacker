@@ -1,5 +1,5 @@
 SmartUnpacker - Smart Recursive Archive Extractor
-Version: v1.3.2
+Version: v1.3.3
 Release date: 2026-12-21
 by 风掠雪  ·  Updated: 2026-12-21
 
@@ -17,7 +17,7 @@ II. Main Features
 - Supports volume sets such as .partN.rar, .rar + .rNN, .zip + .zNN, .001 / .zip.001; each set is extracted once from its first volume.
 - Each layer tries passwords independently; "Derive passwords from folder names" provides additional candidates.
 - Optional "Remember Passwords (Local Only)": when checked, the current passwords are saved to the config next to the program and filled in on the next start; when unchecked, passwords are not saved.
-- The local config file `SmartUnpacker.config.json` also stores recursion depth, deletion switches, password-derivation switch, deep-detection switch, the protected-extension list, and the processing-scope list. Delete it before sharing.
+- The local config file `SmartUnpacker.config.json` also stores recursion depth, deletion switches, password-derivation switch, deep-detection switch, the per-layer file limit, the protected-extension list, and the processing-scope list. Delete it before sharing.
 - Maximum recursion depth is configurable (1–50, default 8); extraction can be stopped at any time.
 - The UI shows "Overall" (completed top-level jobs / total) and current-stage progress; the stage label shows "Reading archive", "Verifying password", "Current archive", "Scanning next layer", or "Deep detection", with percentages for password candidates, extracted files, scanned files, and candidate files where available.
 - Each layer extracts to a same-named folder in the archive's location and is kept separately, with no upward merging; same-name files are renamed automatically.
@@ -28,6 +28,7 @@ II. Main Features
 - "Protected Types" is configurable; the default list contains `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS document types, and is saved to the local config automatically.
 - Protected files are still released and kept as normal files, but are not opened recursively as archives, PE containers, or document containers. Change the extension if you confirm that a protected file is a disguised archive.
 - Every run records protected files (path, size, header type, layer, source archive, action); on completion or stop the list is saved as CSV under the `清单` folder next to the program, and can be viewed/exported with the "Special File List" button.
+- New per-layer file limit: off by default; when enabled, enter a file count and a branch stops further scanning/extraction only when its extracted file count exceeds that limit. Other branches continue; the limit takes priority over deep detection and is reported in the incomplete/failure list.
 - The UI log records scanning, recognition, password attempts, extraction, deletion, and errors; a statistics area is provided.
 
 III. Safety Rules

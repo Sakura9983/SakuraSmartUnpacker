@@ -3,6 +3,14 @@ SmartUnpacker Changelog
 by 风掠雪  ·  Updated: 2026-12-21
 Chinese version: 更新日志.txt
 
+v1.3.3 (2026-12-21)
+-------------------
+Added:
+- Added a "Per-layer file limit" setting: enable it in the UI and enter a file count (1–1,000,000, default 5000); the value is saved automatically.
+- When a layer extracts more files than the limit, only that branch stops further scanning/extraction; other branches continue.
+- The count limit takes priority over deep detection: once exceeded, deep detection is not run and the protected-file list is not scanned for that layer.
+- Skipped branches are written to the log and the "Incomplete/Failure List" with category "File count limit（文件数量上限）".
+
 v1.3.2 (2026-12-21)
 -------------------
 Improvements:

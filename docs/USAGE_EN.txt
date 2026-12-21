@@ -1,4 +1,4 @@
-# SmartUnpacker - Smart Recursive Archive Extractor (v1.3.2)
+# SmartUnpacker - Smart Recursive Archive Extractor (v1.3.3)
 
 by 风掠雪  ·  Updated: 2026-12-21
 
@@ -25,6 +25,7 @@ Chinese version: 使用说明.txt
    - Delete intermediate archives after success（成功后删除中间层压缩包）— off by default
    - Derive passwords from folder names（从文件夹名提取密码）— on by default
    - Deep-detect appended archives（深度探测尾部压缩包）— off by default; when enabled, covers images, videos, and other files
+   - Per-layer file limit（单层文件数上限）— off by default; when enabled, enter 1–1,000,000 files; a branch stops further scanning/extraction when its extracted file count exceeds the limit, and this takes priority over deep detection
    - "Protected Types（受保护类型设置...）"— default list includes `.dll`, `.bytes`, `.dat`, and common Office/OpenDocument/WPS document types; these files are kept as normal files and are not recursively unpacked
 5. Click "Start Extraction（开始解压）"; click "Stop（停止）" when needed. Extraction, password attempts, deletions, and errors are written to the log below.
 6. Overall progress and current-stage progress are shown:
@@ -35,6 +36,14 @@ Chinese version: 使用说明.txt
      - scanning the next layer: by directory and file scan progress;
      - deep detection: by number of candidate files.
    - Operations without a measurable percentage show "Processing…". When everything finishes, overall progress reaches 100% and the status becomes "Completed（处理完成）".
+
+### Per-Layer File Limit
+
+- Off by default, with a default value of 5000; editable in the UI and saved to the local config.
+- The count is the number of files in that layer according to the 7-Zip listing. Only a count **greater than** the limit stops the branch; an equal count continues normally.
+- When exceeded, only the current result branch stops: no next-layer scan, no deep detection, and no protected-file scan for that layer. Other branches continue.
+- This limit takes priority over deep detection. The skipped branch is written to the log and the "Incomplete/Failure List" with category "File count limit（文件数量上限）".
+- The original/intermediate archive delete switches still follow their own settings.
 
 ### Failure Handling and Statistics
 
@@ -66,6 +75,7 @@ Chinese version: 使用说明.txt
   - the two delete switches;
   - derive-passwords-from-folder-name switch;
   - deep-detection switch;
+  - per-layer file-limit switch and count;
   - protected extension list;
   - processing-scope list;
   - "Remember passwords" switch.
