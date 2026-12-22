@@ -1,6 +1,6 @@
-# SmartUnpacker - Smart Recursive Archive Extractor (v1.3.4)
+# SmartUnpacker - Smart Recursive Archive Extractor (v1.3.5)
 
-by 风掠雪  ·  Updated: 2026-12-22
+by 风掠雪  ·  Updated: 2026-12-23
 
 Chinese version: 使用说明.txt
 
@@ -17,7 +17,7 @@ Chinese version: 使用说明.txt
 
 1. Add files or folders to "Processing Scope（处理范围）". Multiple entries are allowed. The app processes only the listed paths and their contents; it does not scan elsewhere.
    - "Select Files（选择文件）" supports multi-selection.
-   - "Select Folders（选择文件夹）" uses the native Windows folder picker; hold Ctrl or Shift to select multiple folders at once.
+   - "Select Folders（选择文件夹）" uses the native Windows folder picker; hold Ctrl or Shift to select multiple folders at once. The picker automatically grows to about 1500×960 (adjusted to the available screen area) and is centered when opened.
 2. Enter one password per line in "Password Candidates（密码候选）". No default passwords are shipped; enter only the ones you need.
 3. Set "Maximum Recursion Depth（最大递归层数）" (1–50, default 8; the outermost archive is layer 1).
 4. Turn on or off as needed:

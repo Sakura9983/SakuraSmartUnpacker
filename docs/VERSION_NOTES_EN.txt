@@ -1,7 +1,7 @@
 SmartUnpacker - Smart Recursive Archive Extractor
-Version: v1.3.4
-Release date: 2026-12-22
-by 风掠雪  ·  Updated: 2026-12-22
+Version: v1.3.5
+Release date: 2026-12-23
+by 风掠雪  ·  Updated: 2026-12-23
 
 Chinese version: 版本说明.txt
 
@@ -11,7 +11,7 @@ I. Requirements
 - This version uses 7-Zip as its extraction engine; no WinRAR fallback engine is included.
 
 II. Main Features
-- Processing scope supports multiple files/folders, and the folder picker supports multi-selection.
+- Processing scope supports multiple files/folders, and the folder picker supports multi-selection. The native Windows folder picker automatically grows to about 1500×960 and centers when opened (adjusted to the available screen area).
 - Real formats are detected by magic bytes, not by extension; supports ZIP, RAR, 7Z, TAR, GZ, BZ2, XZ, etc.
 - When magic bytes are not recognized but the suffix is .rar/.zip/.7z/.tar/.gz/.bz2/.xz, 7-Zip is still asked to verify it.
 - Supports volume sets such as .partN.rar, .rar + .rNN, .zip + .zNN, .001 / .zip.001; each set is extracted once from its first volume.

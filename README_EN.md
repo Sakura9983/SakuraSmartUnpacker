@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | English
 
-**SmartUnpacker v1.3.4 — Smart Recursive Archive Extractor**
+**SmartUnpacker v1.3.5 — Smart Recursive Archive Extractor**
 
-by 风掠雪  ·  Updated: 2026-12-22
+by 风掠雪  ·  Updated: 2026-12-23
 
 SmartUnpacker is a local recursive archive extractor for Windows, built for multi-layer nests, volume sets, disguised suffixes, and password-protected archives. It runs entirely locally, with no network access and no file uploads.
 
@@ -14,7 +14,7 @@ This repository only publishes the compiled Windows release; the source code is 
 
 ## Features
 
-- Processes only the files/folders you add, with no scanning elsewhere; the folder picker supports multi-selection.
+- Processes only the files/folders you add, with no scanning elsewhere; the native Windows folder picker supports multi-selection and opens enlarged to about 1500×960 and centered.
 - Detects real formats by magic bytes, supporting RAR / ZIP / 7Z / TAR / GZ / BZ2 / XZ and more; when magic bytes do not match, common archive suffixes are still tried.
 - Detects renamed archives and archives embedded in or appended to images, videos, audio, PDFs, and other files; when 7-Zip cannot open a mixed file directly, the valid ZIP range is carved into a temporary ZIP first; original files are never deleted.
 - When several disguised files in the same folder each provide part of a volume set, all are extracted first and then grouped by volume name and number; only complete sets are extracted, and grouping never crosses folders.

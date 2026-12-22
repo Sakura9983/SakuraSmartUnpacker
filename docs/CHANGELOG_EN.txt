@@ -1,7 +1,12 @@
 SmartUnpacker Changelog
 ======================
-by 风掠雪  ·  Updated: 2026-12-22
+by 风掠雪  ·  Updated: 2026-12-23
 Chinese version: 更新日志.txt
+
+v1.3.5 (2026-12-23)
+-------------------
+Improved:
+- The native Windows folder picker for "Select Folders" now automatically grows to about 1500×960 and centers when opened (adjusted to the available screen area), making it easier to browse and select multiple folders. Native multi-selection and existing behavior are unchanged.
 
 v1.3.4 (2026-12-22)
 -------------------
