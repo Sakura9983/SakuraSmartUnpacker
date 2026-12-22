@@ -1,7 +1,7 @@
 SmartUnpacker - Smart Recursive Archive Extractor
-Version: v1.3.3
-Release date: 2026-12-21
-by 风掠雪  ·  Updated: 2026-12-21
+Version: v1.3.4
+Release date: 2026-12-22
+by 风掠雪  ·  Updated: 2026-12-22
 
 Chinese version: 版本说明.txt
 
@@ -24,7 +24,8 @@ II. Main Features
 - Deleting original archives and deleting intermediate archives are two independent switches, both off by default.
 - On failure, unknown password, depth limit, or user stop, original archives and unfinished temporary folders are kept and logged.
 - A single archive failure skips only that branch; other archives in the same folder and jobs in other folders continue. At the end, a failure/incomplete list (path, depth, reason, category counts) is produced; the UI has a "Failure List" button.
-- Deep detection is off by default. When enabled, it can find archives appended to images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted.
+- Deep detection is off by default. When enabled, it can find ZIP archives embedded in images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted. When 7-Zip cannot open a mixed file directly, the tool first carves the valid ZIP range into a temporary ZIP and extracts that.
+- Same-folder split-volume carriers: when several disguised files in one folder each contribute volume parts, all are first extracted into a batch staging area in that folder, then grouped by volume name and number. Only complete contiguous groups are extracted; missing groups are skipped and recorded. Grouping never crosses folders.
 - "Protected Types" is configurable; the default list contains `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS document types, and is saved to the local config automatically.
 - Protected files are still released and kept as normal files, but are not opened recursively as archives, PE containers, or document containers. Change the extension if you confirm that a protected file is a disguised archive.
 - Every run records protected files (path, size, header type, layer, source archive, action); on completion or stop the list is saved as CSV under the `清单` folder next to the program, and can be viewed/exported with the "Special File List" button.
@@ -35,6 +36,7 @@ III. Safety Rules
 - Normal files never enter the deletion list.
 - Only archives that were successfully extracted and verified can be deleted, and the relevant switch must be on.
 - For hybrid files (normal image/video/document + appended archive), the original file is never deleted.
+- Volume files obtained from disguised carriers are intermediates: they are deleted only when "delete intermediate archives" is enabled and extraction succeeded. Original disguised files are never deleted.
 - Protected files (default `.dll`, `.bytes`, `.dat`, and common document types; list configurable) are kept as normal files and do not enter recursive extraction or intermediate-archive deletion.
 - Volume sets are handled as a whole: deletion removes the whole set; keeping leaves the whole set.
 - Same-name conflicts are renamed automatically; existing files are not overwritten.
@@ -44,6 +46,7 @@ IV. Known Limitations
 - Running against the same folder again rediscovers the original archives and intermediate archives that were kept; remove the previous result folders before re-testing.
 - Passwords and options are saved in the local config next to the program; delete SmartUnpacker.config.json before sharing. Saved passwords are stored in plain text.
 - Deep detection calls 7-Zip for each candidate media/document file; it can be slow with many files and can be enabled in the UI.
+- Carving an embedded ZIP needs extra temporary disk space (possibly several GB); volume grouping is limited to the same folder.
 - Protected types are matched by extension; adding a standard archive suffix such as `.zip` or `.rar` makes the tool skip those archives entirely.
 - CSV files under `清单` contain full local paths; delete that folder before sharing.
 

@@ -1,7 +1,15 @@
 SmartUnpacker Changelog
 ======================
-by 风掠雪  ·  Updated: 2026-12-21
+by 风掠雪  ·  Updated: 2026-12-22
 Chinese version: 更新日志.txt
+
+v1.3.4 (2026-12-22)
+-------------------
+Added:
+- Deep detection now recognizes ZIP archives embedded in media/document containers (MP4/MKV, images, audio, PDFs, and files with a ZIP end record). When 7-Zip cannot open the mixed file directly, the valid ZIP range is carved into a temporary ZIP and extracted with 7-Zip; the original file is kept.
+- When several disguised files in the same folder each contain volume parts, all are first extracted into a batch staging area in that folder, then grouped by volume name and number. Only complete contiguous groups are extracted.
+- Existing password candidates can unlock encrypted embedded ZIPs; existing volume naming rules are supported (for example .7z.001/.002, .zip.001, .z01 + .zip, .partN.rar).
+- Volume files obtained from disguised carriers are treated as intermediate archives; "delete intermediate archives" applies as usual, and original disguised files are never deleted.
 
 v1.3.3 (2026-12-21)
 -------------------
