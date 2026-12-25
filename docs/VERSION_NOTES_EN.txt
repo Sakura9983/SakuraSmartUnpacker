@@ -16,6 +16,7 @@ II. Main Features
 - When magic bytes are not recognized but the suffix is .rar/.zip/.7z/.tar/.gz/.bz2/.xz, 7-Zip is still asked to verify it.
 - Supports volume sets such as .partN.rar, .rar + .rNN, .zip + .zNN, .001 / .zip.001; each set is extracted once from its first volume.
 - Each layer tries passwords independently; "Derive passwords from folder names" provides additional candidates.
+- Password candidates appear in a read-only preview list on the main window. Double-click an entry or choose "Manage Password Candidates..." to open a dedicated manager with add, edit, delete, search, and clear. Bulk add accepts spaces, commas, or semicolons; wrap passwords containing spaces in double quotes. Surrounding whitespace and duplicates are removed automatically.
 - Optional "Remember Passwords (Local Only)": when checked, the current passwords are saved to the config next to the program and filled in on the next start; when unchecked, passwords are not saved.
 - The local config file `SmartUnpacker.config.json` also stores recursion depth, deletion switches, password-derivation switch, deep-detection switch, the per-layer file limit, the protected-extension list, and the processing-scope list. Delete it before sharing.
 - Maximum recursion depth is configurable (1–50, default 8); extraction can be stopped at any time.

@@ -21,7 +21,7 @@ This repository only publishes the compiled Windows release; the source code is 
 - Configurable protected types: `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS documents are not recursively unpacked by default; they are still released and kept as normal files.
 - Special-file list: records path, size, header type, layer, source archive, and action for protected files; saved automatically as CSV under the program's `清单` folder on completion or stop, and available from the UI.
 - Volume grouping: `.partN.rar`, `.rar + .rNN`, `.zip + .zNN`, `.001` / `.zip.001`, etc.; each set is processed once from its first volume.
-- Password candidates are tried per layer, with inheritance from the previous layer and optional derivation from folder names; passwords are not saved by default and are written only after checking the option.
+- Browse password candidates in the read-only list on the main window, then double-click an entry or click "Manage Password Candidates..." to open a dedicated manager for add, edit, delete, search, and bulk add (spaces/commas/semicolons, duplicates removed). Candidates are tried per layer, with inheritance from the previous layer and optional derivation from folder names; passwords are not saved by default and are written only after checking the option.
 - Recursion depth 1–50, stoppable at any time; each layer extracts to a same-named folder, kept separately without merging or flattening.
 - Two independent delete switches: original archives and intermediate archives; both off by default; only verified archives can be deleted.
 - A single archive failure skips only that branch; other tasks continue, and a failure/incomplete list is produced.
@@ -48,7 +48,7 @@ Requirements:
 
 1. Extract the downloaded ZIP and keep the whole `SmartUnpacker` folder.
 2. Double-click `SmartUnpacker.exe`.
-3. Add files/folders, enter password candidates, set recursion depth, switches, and protected types.
+3. Add files/folders, browse password candidates in the read-only list (double-click an entry or click "Manage Password Candidates..." to edit), then set recursion depth, switches, and protected types.
 4. Start extraction; after finishing, use "Failure List" for incomplete items and "Special File List" for protected-file details.
 
 For details, see [docs/USAGE_EN.txt](docs/USAGE_EN.txt) / [docs/使用说明.txt](docs/使用说明.txt), [docs/VERSION_NOTES_EN.txt](docs/VERSION_NOTES_EN.txt) / [docs/版本说明.txt](docs/版本说明.txt), and [docs/CHANGELOG_EN.txt](docs/CHANGELOG_EN.txt) / [docs/更新日志.txt](docs/更新日志.txt).

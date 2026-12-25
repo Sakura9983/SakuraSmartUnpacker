@@ -18,7 +18,7 @@ Chinese version: 使用说明.txt
 1. Add files or folders to "Processing Scope（处理范围）". Multiple entries are allowed. The app processes only the listed paths and their contents; it does not scan elsewhere.
    - "Select Files（选择文件）" supports multi-selection.
    - "Select Folders（选择文件夹）" uses the native Windows folder picker; hold Ctrl or Shift to select multiple folders at once. The picker automatically grows to about 1500×960 (adjusted to the available screen area) and is centered when opened.
-2. Enter one password per line in "Password Candidates（密码候选）". No default passwords are shipped; enter only the ones you need.
+2. Browse password candidates in the read-only list on the main window, then click "Manage Password Candidates...（管理密码候选...）" or double-click an entry to add, edit, delete, or search in the dedicated manager. No default passwords are shipped; enter only the ones you need.
 3. Set "Maximum Recursion Depth（最大递归层数）" (1–50, default 8; the outermost archive is layer 1).
 4. Turn on or off as needed:
    - Delete original archives after success（成功后删除原压缩包）— off by default
@@ -36,6 +36,14 @@ Chinese version: 使用说明.txt
      - scanning the next layer: by directory and file scan progress;
      - deep detection: by number of candidate files.
    - Operations without a measurable percentage show "Processing…". When everything finishes, overall progress reaches 100% and the status becomes "Completed（处理完成）".
+
+### Password Candidate Manager
+
+- The main window shows a read-only preview list plus count and save state. Click "Manage Password Candidates..." or double-click/press Enter on an entry to open the dedicated manager.
+- Add, edit, delete, search, or clear all candidates. List order is the order in which passwords are tried.
+- Add several candidates at once separated by spaces, commas, or semicolons. Wrap a password that contains spaces in double quotes, for example `"my pass"`.
+- Surrounding whitespace and duplicates are removed automatically. Empty edits and edits that duplicate an existing candidate are rejected.
+- Select an entry and click "Edit Selected..." or double-click it to edit; the search box filters the list as you type.
 
 ### Per-Layer File Limit
 
