@@ -1,7 +1,7 @@
 SmartUnpacker - Smart Recursive Archive Extractor
 Version: v1.3.5
 Release date: 2026-12-23
-by 风掠雪  ·  Updated: 2026-12-23
+by 风掠雪  ·  Updated: 2026-12-26
 
 Chinese version: 版本说明.txt
 
@@ -24,7 +24,7 @@ II. Main Features
 - Deleting original archives and deleting intermediate archives are two independent switches, both off by default.
 - On failure, unknown password, depth limit, or user stop, original archives and unfinished temporary folders are kept and logged.
 - A single archive failure skips only that branch; other archives in the same folder and jobs in other folders continue. At the end, a failure/incomplete list (path, depth, reason, category counts) is produced; the UI has a "Failure List" button.
-- Deep detection is off by default. When enabled, it can find ZIP archives embedded in images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted. When 7-Zip cannot open a mixed file directly, the tool first carves the valid ZIP range into a temporary ZIP and extracts that.
+- Deep detection is off by default. When enabled, it can find ZIP archives embedded in images (JPG/PNG, etc.), videos (MP4/MKV/AVI, etc.), audio (MP3/FLAC, etc.), PDFs, and other files, including ZIP data appended to any file; original files are never deleted. When 7-Zip cannot open a mixed file directly, the tool first carves the valid ZIP range into a temporary ZIP and extracts that. For password-protected disguised archives (for example, an encrypted 7z renamed to `.jpg`), the detection stage also tries existing password candidates; a hit is handled as a normal hybrid archive.
 - Same-folder split-volume carriers: when several disguised files in one folder each contribute volume parts, all are first extracted into a batch staging area in that folder, then grouped by volume name and number. Only complete contiguous groups are extracted; missing groups are skipped and recorded. Grouping never crosses folders.
 - "Protected Types" is configurable; the default list contains `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS document types, and is saved to the local config automatically.
 - Protected files are still released and kept as normal files, but are not opened recursively as archives, PE containers, or document containers. Change the extension if you confirm that a protected file is a disguised archive.
