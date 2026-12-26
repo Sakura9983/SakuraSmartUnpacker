@@ -156,3 +156,5 @@ Chinese version: 使用说明.txt
 ## License
 
 This project is licensed under **PolyForm Noncommercial License 1.0.0**: noncommercial use only; commercial use is prohibited. See `LICENSE` in the package or [LICENSE](LICENSE).
+
+The interface uses [sv-ttk](https://github.com/rdbende/Sun-Valley-ttk-theme) 2.6.1 (Sun Valley ttk theme, MIT License). Its copyright and full license text are included in `THIRD_PARTY_NOTICES.md`.

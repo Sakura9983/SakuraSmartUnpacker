@@ -150,3 +150,5 @@ English version: USAGE_EN.txt
 ## 许可
 
 本项目采用 **PolyForm Noncommercial License 1.0.0**：仅限非商业使用，禁止商业用途。详见包内 `LICENSE` 或 [LICENSE](LICENSE)。
+
+界面使用 [sv-ttk](https://github.com/rdbende/Sun-Valley-ttk-theme) 2.6.1（Sun Valley ttk theme，MIT 许可），其版权与许可全文收录在 `THIRD_PARTY_NOTICES.md`。

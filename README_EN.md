@@ -14,6 +14,7 @@ This repository only publishes the compiled Windows release; the source code is 
 
 ## Features
 
+- The interface uses the Sun Valley ttk theme (sv-ttk 2.6.1, MIT): Windows 11-style buttons, checkboxes, entries, lists, and progress bars, with a blue accent button for Start Extraction.
 - Processes only the files/folders you add, with no scanning elsewhere; the native Windows folder picker supports multi-selection and opens enlarged to about 1500×960 and centered.
 - Detects real formats by magic bytes, supporting RAR / ZIP / 7Z / TAR / GZ / BZ2 / XZ and more; when magic bytes do not match, common archive suffixes are still tried.
 - Detects renamed archives and archives embedded in or appended to images, videos, audio, PDFs, and other files; when 7-Zip cannot open a mixed file directly, the valid ZIP range is carved into a temporary ZIP first; encrypted disguised archives are checked against existing password candidates during detection; self-extracting `.exe` archives (reported by 7-Zip as zip, etc.) are probed and extracted, while ordinary PE applications are not treated as archives; original files are never deleted.
@@ -76,3 +77,5 @@ This project is licensed under the **[PolyForm Noncommercial License 1.0.0](LICE
 - The full terms are in [LICENSE](LICENSE).
 
 Required Notice: Copyright (c) 2026 风掠雪
+
+The interface uses sv-ttk (Sun Valley ttk theme) 2.6.1, which is MIT-licensed; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the full copyright and license text.

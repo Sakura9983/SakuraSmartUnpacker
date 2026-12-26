@@ -11,6 +11,7 @@ I. Requirements
 - This version uses 7-Zip as its extraction engine; no WinRAR fallback engine is included.
 
 II. Main Features
+- The interface uses the Sun Valley ttk theme (sv-ttk 2.6.1, MIT License): buttons, checkboxes, entries, lists, and progress bars share a Windows 11 style, with a blue accent button for "Start Extraction".
 - Processing scope supports multiple files/folders, and the folder picker supports multi-selection. The native Windows folder picker automatically grows to about 1500×960 and centers when opened (adjusted to the available screen area).
 - Real formats are detected by magic bytes, not by extension; supports ZIP, RAR, 7Z, TAR, GZ, BZ2, XZ, etc.
 - When magic bytes are not recognized but the suffix is .rar/.zip/.7z/.tar/.gz/.bz2/.xz, 7-Zip is still asked to verify it.

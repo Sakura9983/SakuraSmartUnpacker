@@ -14,6 +14,7 @@ SmartUnpacker 是一个面向 Windows 的本地递归解压工具，适合处理
 
 ## 功能特性
 
+- 界面采用 Sun Valley ttk 主题（sv-ttk 2.6.1，MIT）：Windows 11 风格按钮、选项、输入框、列表和进度条，“开始解压”为蓝色强调按钮。
 - 只处理添加的文件/文件夹，不自动扫描其他位置；文件夹支持原生多选，窗口打开后自动放大并居中（约 1500×960）。
 - 按文件头识别真实格式，支持 RAR / ZIP / 7Z / TAR / GZ / BZ2 / XZ 等；文件头未命中时也尝试常见压缩后缀。
 - 识别改名伪装包，以及图片、视频、音频、PDF 等容器中嵌入或尾部拼接的压缩包；7-Zip 直接打不开时会先截取有效 ZIP 区段为临时 ZIP 再解压；加密伪装包会在探测阶段用已有密码候选验证；自解压 `.exe`（7-Zip 识别为 zip 等）也会探测并解压，普通 PE 程序不会被当作压缩包；原始文件永不删除。
@@ -76,3 +77,5 @@ Windows 发布包会带有 Python、Tcl/Tk、PyInstaller 等运行时组件；�
 - 具体条款以 [LICENSE](LICENSE) 为准。
 
 Required Notice: Copyright (c) 2026 风掠雪
+
+界面使用的 sv-ttk（Sun Valley ttk theme）2.6.1 采用 MIT 许可，完整版权与许可文本见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

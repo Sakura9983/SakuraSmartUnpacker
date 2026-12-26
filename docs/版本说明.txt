@@ -10,6 +10,7 @@ English version: VERSION_NOTES_EN.txt
 - 本版解压引擎使用 7-Zip；未接入 WinRAR 备用引擎。
 
 二、主要功能
+- 界面采用 Sun Valley ttk 主题（sv-ttk 2.6.1，MIT 许可）：按钮、选项、输入框、列表和进度条统一为 Windows 11 风格，“开始解压”为蓝色强调按钮。
 - 处理范围支持添加多个文件/文件夹，并可一次多选多个文件夹；“选择文件夹”的 Windows 原生窗口会自动放大到约 1500×960 并居中（按屏幕可用区域调整）。
 - 按文件头识别真实压缩格式，不依赖扩展名；支持 ZIP、RAR、7Z、TAR、GZ、BZ2、XZ 等。
 - 文件头未识别但后缀是 .rar/.zip/.7z/.tar/.gz/.bz2/.xz 等时，也会交给 7-Zip 尝试验证。
