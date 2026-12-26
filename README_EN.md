@@ -21,13 +21,13 @@ This repository only publishes the compiled Windows release; the source code is 
 - Configurable protected types: `.dll`, `.bytes`, `.dat`, and Office/OpenDocument/WPS documents are not recursively unpacked by default; they are still released and kept as normal files.
 - Special-file list: records path, size, header type, layer, source archive, and action for protected files; saved automatically as CSV under the program's `清单` folder on completion or stop, and available from the UI.
 - Volume grouping: `.partN.rar`, `.rar + .rNN`, `.zip + .zNN`, `.001` / `.zip.001`, etc.; each set is processed once from its first volume.
-- Browse password candidates in the read-only list on the main window, then double-click an entry or click "Manage Password Candidates..." to open a dedicated manager for add, edit, delete, search, and bulk add (spaces/commas/semicolons, duplicates removed). Candidates are tried per layer, with inheritance from the previous layer and optional derivation from folder names; passwords are not saved by default and are written only after checking the option.
+- Browse password candidates in the read-only list on the main window, then double-click an entry or click "Manage Password Candidates..." to open a dedicated manager for add, edit, delete, search, clear, bulk add (spaces/commas/semicolons, duplicates removed), and reordering with Move Up One, Move to Top, Move Down One, and Move to Bottom. Candidates are tried per layer, with inheritance from the previous layer and optional derivation from folder names; the candidate list is saved automatically to the local config in plain text and can be removed entry by entry or cleared.
 - Recursion depth 1–50, stoppable at any time; each layer extracts to a same-named folder, kept separately without merging or flattening.
 - Two independent delete switches: original archives and intermediate archives; both off by default; only verified archives can be deleted.
 - A single archive failure skips only that branch; other tasks continue, and a failure/incomplete list is produced.
 - Overall progress plus current-stage progress; reading archives, password verification, next-layer scanning, and deep detection show clear stage labels and percentages where measurable; deep detection is off by default.
 - Optional per-layer file limit: when a layer extracts more files than the configured count, that branch stops further scanning/extraction, with priority over deep detection; off by default, default 5000.
-- Local config stores depth, switches, the per-layer file limit, protected types, processing scope, etc.; passwords are optional.
+- Local config stores depth, switches, the per-layer file limit, protected types, processing scope, the password candidate list (plain text), etc.
 
 ## Download
 
@@ -56,8 +56,8 @@ For details, see [docs/USAGE_EN.txt](docs/USAGE_EN.txt) / [docs/使用说明.txt
 ## Local Configuration and Privacy
 
 - The config is saved next to the program as `SmartUnpacker.config.json`.
-- Maximum recursion depth, delete switches, password-derivation/deep-detection switches, protected types, processing scope, etc. are saved automatically.
-- "Remember passwords (local only)" is off by default; only when checked are passwords written to the config; unchecking it clears the saved passwords.
+- Maximum recursion depth, delete switches, password-derivation/deep-detection switches, protected types, processing scope, the password candidate list, etc. are saved automatically.
+- Password candidates are always written to the local config; there is no separate remember-password toggle. Delete individual candidates or use Clear All in the manager to remove them.
 - Passwords are stored as plain text in JSON; do not share or commit the config file.
 - Delete `SmartUnpacker.config.json` from your local folder before packaging or releasing.
 - The generated `清单` folder contains full local paths; delete or exclude it before packaging/releasing.

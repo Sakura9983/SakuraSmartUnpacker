@@ -40,10 +40,12 @@ Chinese version: 使用说明.txt
 ### Password Candidate Manager
 
 - The main window shows a read-only preview list plus count and save state. Click "Manage Password Candidates..." or double-click/press Enter on an entry to open the dedicated manager.
-- Add, edit, delete, search, or clear all candidates. List order is the order in which passwords are tried.
+- Add, edit, delete, search, clear all, or reorder candidates with "Move Up One", "Move to Top", "Move Down One", and "Move to Bottom". List order from top to bottom is the order in which passwords are tried.
 - Add several candidates at once separated by spaces, commas, or semicolons. Wrap a password that contains spaces in double quotes, for example `"my pass"`.
 - Surrounding whitespace and duplicates are removed automatically. Empty edits and edits that duplicate an existing candidate are rejected.
 - Select an entry and click "Edit Selected..." or double-click it to edit; the search box filters the list as you type.
+- Reordering while a search filter is active clears the filter so you can see the complete new order. The new order applies to the next extraction and is saved to the local config automatically.
+- Password candidates are always saved to the local config in plain text; remove candidates with "Delete Selected" or "Clear All" when they are no longer needed.
 
 ### Per-Layer File Limit
 
@@ -95,8 +97,8 @@ Chinese version: 使用说明.txt
   - per-layer file-limit switch and count;
   - protected extension list;
   - processing-scope list;
-  - "Remember passwords" switch.
-- "Remember Passwords (Local Only)（记住解压码（仅本机））" is off by default. Passwords are written to the config only when checked; unchecking it clears stored passwords.
+  - password candidate list (stored in plain text).
+- Adding, editing, deleting, clearing or reordering password candidates is saved automatically and restored on the next start; delete an entry or use "Clear All" to remove passwords you no longer need.
 - Passwords are stored in plain text in the local JSON file. The config is local and is never uploaded.
 - **Delete `SmartUnpacker.config.json` before sharing the tool**; the share package does not include this file, so your processing paths and passwords are not exposed.
 - Delete the config file to restore defaults. You can also set `SMART_UNPACKER_CONFIG` to a custom config path.
