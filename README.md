@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README_EN.md)
 
-**SmartUnpacker v1.3.5 — 智能递归解压工具**
+**SmartUnpacker v1.4.0 — 智能递归解压工具**
 
 by 风掠雪  ·  更新日期：2026-12-26
 

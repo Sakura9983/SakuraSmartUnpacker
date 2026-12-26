@@ -1,6 +1,6 @@
 SmartUnpacker - Smart Recursive Archive Extractor
-Version: v1.3.5
-Release date: 2026-12-23
+Version: v1.4.0
+Release date: 2026-12-26
 by 风掠雪  ·  Updated: 2026-12-26
 
 Chinese version: 版本说明.txt

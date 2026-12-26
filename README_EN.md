@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-**SmartUnpacker v1.3.5 — Smart Recursive Archive Extractor**
+**SmartUnpacker v1.4.0 — Smart Recursive Archive Extractor**
 
 by 风掠雪  ·  Updated: 2026-12-26
 

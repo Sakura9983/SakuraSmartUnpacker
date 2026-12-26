@@ -1,4 +1,4 @@
-# SmartUnpacker - Smart Recursive Archive Extractor (v1.3.5)
+# SmartUnpacker - Smart Recursive Archive Extractor (v1.4.0)
 
 by 风掠雪  ·  Updated: 2026-12-26
 

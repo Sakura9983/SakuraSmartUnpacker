@@ -1,6 +1,6 @@
 SmartUnpacker - 智能递归解压工具
-版本：v1.3.5
-发布日期：2026-12-23
+版本：v1.4.0
+发布日期：2026-12-26
 by 风掠雪  ·  更新日期：2026-12-26
 English version: VERSION_NOTES_EN.txt
 

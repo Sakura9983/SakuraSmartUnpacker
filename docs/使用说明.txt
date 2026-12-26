@@ -1,4 +1,4 @@
-# SmartUnpacker - 智能递归解压工具（v1.3.5）
+# SmartUnpacker - 智能递归解压工具（v1.4.0）
 
 by 风掠雪  ·  更新日期：2026-12-26
 
