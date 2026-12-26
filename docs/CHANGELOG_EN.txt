@@ -3,20 +3,22 @@ SmartUnpacker Changelog
 by 风掠雪  ·  Updated: 2026-12-26
 Chinese version: 更新日志.txt
 
-v1.3.5 (2026-12-23)
--------------------
+v1.4.0 (2026-12-26) — Interface and Usability Milestone
+==========================================================
+Added:
+- Refreshed the interface with the Sun Valley ttk theme (sv-ttk 2.6.1, MIT License): buttons, checkboxes, entries, lists, and progress bars now share a Windows 11 style. "Start Extraction" uses the blue accent button, and plain Tk widgets and the log use matching theme colors.
+- Password candidates now appear in a read-only preview list on the main window; double-click an entry or click "Manage Password Candidates..." to open a dedicated manager with add, edit, delete, search, clear and reorder controls (Move Up One, Move to Top, Move Down One, Move to Bottom; list order is the order in which passwords are tried). Multiple candidates can be pasted at once separated by spaces, commas or semicolons; extra whitespace and duplicates are removed. Quote a password that contains spaces, for example `"my pass"`.
 Improved:
-- The native Windows folder picker for "Select Folders" now automatically grows to about 1500×960 and centers when opened (adjusted to the available screen area), making it easier to browse and select multiple folders. Native multi-selection and existing behavior are unchanged.
-
-Maintenance update (2026-12-26)
--------------------------------
+- Removed the "Remember Passwords (Local Only)" checkbox: password candidates are now always saved to the local config (plain text) and restored on the next start. Delete an entry or use Clear All in the manager to remove passwords you no longer need.
 Fixed:
 - Deep detection did not try password candidates, so an encrypted 7z renamed to a media suffix such as `.jpg` was not recognized. Detection now verifies existing password candidates; a hit is extracted normally and the original file is kept.
 - Directly selecting a single encrypted disguised file is also fixed.
 - Fixed directory deep detection skipping every `.exe`: self-extracting ZIP/7z/RAR executables (which 7-Zip reports as `zip` and similar archive formats) are now detected and extracted; ordinary PE applications are still not treated as archives.
-- Refreshed the interface with the Sun Valley ttk theme (sv-ttk 2.6.1, MIT License): buttons, checkboxes, entries, lists, and progress bars now share a Windows 11 style. "Start Extraction" uses the blue accent button, and plain Tk widgets and the log use matching theme colors.
-- Password candidates now appear in a read-only preview list on the main window; double-click an entry or click "Manage Password Candidates..." to open a dedicated manager with add, edit, delete, search, clear and reorder controls (Move Up One, Move to Top, Move Down One, Move to Bottom; list order is the order in which passwords are tried). Multiple candidates can be pasted at once separated by spaces, commas or semicolons; extra whitespace and duplicates are removed. Quote a password that contains spaces, for example `"my pass"`.
-- Removed the "Remember Passwords (Local Only)" checkbox: password candidates are now always saved to the local config (plain text) and restored on the next start. Delete an entry or use Clear All in the manager to remove passwords you no longer need.
+
+v1.3.5 (2026-12-23)
+-------------------
+Improved:
+- The native Windows folder picker for "Select Folders" now automatically grows to about 1500×960 and centers when opened (adjusted to the available screen area), making it easier to browse and select multiple folders. Native multi-selection and existing behavior are unchanged.
 
 v1.3.4 (2026-12-22)
 -------------------
